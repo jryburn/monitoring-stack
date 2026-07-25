@@ -23,150 +23,17 @@
     "links": [],
     "panels": [
         {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
-            },
-            "description": "Overall Memory average usage for the device",
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "thresholds"
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "green",
-                                "value": 0
-                            },
-                            {
-                                "color": "red",
-                                "value": 80
-                            }
-                        ]
-                    },
-                    "unit": "percent"
-                },
-                "overrides": []
-            },
+            "collapsed": false,
             "gridPos": {
-                "h": 4,
-                "w": 6,
+                "h": 1,
+                "w": 24,
                 "x": 0,
                 "y": 0
             },
-            "id": 4,
-            "options": {
-                "minVizHeight": 200,
-                "minVizWidth": 200,
-                "orientation": "auto",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "showThresholdLabels": false,
-                "showThresholdMarkers": true,
-                "sizing": "auto"
-            },
-            "pluginVersion": "12.3.0",
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
-                    },
-                    "disableTextWrap": false,
-                    "editorMode": "code",
-                    "expr": "(memory_used{device=\"$device\"} * 100) / (memory_used{device=\"$device\"} + memory_available{device=\"$device\"})",
-                    "fullMetaSearch": false,
-                    "includeNullMetadata": true,
-                    "instant": false,
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "A",
-                    "useBackend": false
-                }
-            ],
-            "title": "Avg Mem",
-            "type": "gauge"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
-            },
-            "description": "Overall CPU average usage for the device",
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "thresholds"
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "green",
-                                "value": 0
-                            },
-                            {
-                                "color": "red",
-                                "value": 80
-                            }
-                        ]
-                    },
-                    "unit": "percent"
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 6,
-                "x": 6,
-                "y": 0
-            },
-            "id": 3,
-            "options": {
-                "minVizHeight": 200,
-                "minVizWidth": 200,
-                "orientation": "auto",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "showThresholdLabels": false,
-                "showThresholdMarkers": true,
-                "sizing": "auto"
-            },
-            "pluginVersion": "12.3.0",
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
-                    },
-                    "disableTextWrap": false,
-                    "editorMode": "code",
-                    "expr": "avg(avg_over_time(cpu_used{device=\"$device\"}[2m]))",
-                    "fullMetaSearch": false,
-                    "includeNullMetadata": true,
-                    "instant": false,
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "A",
-                    "useBackend": false
-                }
-            ],
-            "title": "Avg CPU",
-            "type": "gauge"
+            "id": 23,
+            "panels": [],
+            "title": "Overview",
+            "type": "row"
         },
         {
             "datasource": {
@@ -218,10 +85,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 3,
-                "x": 18,
-                "y": 0
+                "h": 5,
+                "w": 4,
+                "x": 0,
+                "y": 1
             },
             "id": 1,
             "options": {
@@ -261,77 +128,6 @@
                 }
             ],
             "title": "State",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "PBFA97CFB590B2093"
-            },
-            "description": "Device Uptime based on SNMP metric",
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "thresholds"
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "light-blue",
-                                "value": 0
-                            }
-                        ]
-                    },
-                    "unit": "timeticks"
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 3,
-                "x": 21,
-                "y": 0
-            },
-            "id": 2,
-            "options": {
-                "colorMode": "value",
-                "graphMode": "none",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-            },
-            "pluginVersion": "12.3.0",
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
-                    },
-                    "disableTextWrap": false,
-                    "editorMode": "builder",
-                    "expr": "device_uptime{device=\"$device\"}",
-                    "fullMetaSearch": false,
-                    "includeNullMetadata": true,
-                    "instant": false,
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "A",
-                    "useBackend": false
-                }
-            ],
-            "title": "Uptime",
             "type": "stat"
         },
         {
@@ -398,10 +194,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 5,
-                "w": 12,
-                "x": 0,
-                "y": 4
+                "h": 7,
+                "w": 20,
+                "x": 4,
+                "y": 1
             },
             "id": 10,
             "options": {
@@ -425,7 +221,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg(avg_over_time(cpu_used{device=\"$device\"}[2m]))",
+                    "expr": "avg((cpu_usage_active{device=\"$device\",cpu=\"cpu-total\"} or (100 - device_cpuIdle{device=\"$device\"}) or juniper_cpu_jnxOperatingCPU{device=\"$device\"}))",
                     "instant": false,
                     "legendFormat": "CPU Usage",
                     "range": true,
@@ -437,7 +233,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg((memory_used{device=\"$device\"} * 100) / (memory_used{device=\"$device\"} + memory_available{device=\"$device\"}))",
+                    "expr": "avg((mem_used_percent{device=\"$device\"} or (100 - (device_memAvailReal{device=\"$device\"} / device_memTotalReal{device=\"$device\"} * 100)) or juniper_cpu_jnxOperatingBuffer{device=\"$device\"}))",
                     "hide": false,
                     "instant": false,
                     "legendFormat": "Memory Usage",
@@ -447,6 +243,77 @@
             ],
             "title": "CPU & Mem Usage (Avg)",
             "type": "timeseries"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+            },
+            "description": "Device Uptime based on SNMP metric",
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "light-blue",
+                                "value": 0
+                            }
+                        ]
+                    },
+                    "unit": "timeticks"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 5,
+                "w": 4,
+                "x": 0,
+                "y": 6
+            },
+            "id": 2,
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+            },
+            "pluginVersion": "12.3.0",
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "P1809F7CD0C75ACF3"
+                    },
+                    "disableTextWrap": false,
+                    "editorMode": "builder",
+                    "expr": "device_uptime{device=\"$device\"}",
+                    "fullMetaSearch": false,
+                    "includeNullMetadata": true,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A",
+                    "useBackend": false
+                }
+            ],
+            "title": "Uptime",
+            "type": "stat"
         },
         {
             "datasource": {
@@ -478,10 +345,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 12,
-                "x": 12,
-                "y": 4
+                "h": 6,
+                "w": 20,
+                "x": 4,
+                "y": 8
             },
             "id": 6,
             "options": {
@@ -524,6 +391,79 @@
                 "type": "prometheus",
                 "uid": "P1809F7CD0C75ACF3"
             },
+            "description": "Overall CPU average usage for the device",
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "percent"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 4,
+                "x": 0,
+                "y": 11
+            },
+            "id": 3,
+            "options": {
+                "minVizHeight": 200,
+                "minVizWidth": 200,
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": true,
+                "sizing": "auto"
+            },
+            "pluginVersion": "12.3.0",
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "P1809F7CD0C75ACF3"
+                    },
+                    "disableTextWrap": false,
+                    "editorMode": "code",
+                    "expr": "avg((cpu_usage_active{device=\"$device\",cpu=\"cpu-total\"} or (100 - device_cpuIdle{device=\"$device\"}) or juniper_cpu_jnxOperatingCPU{device=\"$device\"}))",
+                    "fullMetaSearch": false,
+                    "includeNullMetadata": true,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A",
+                    "useBackend": false
+                }
+            ],
+            "title": "Avg CPU",
+            "type": "gauge"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "P1809F7CD0C75ACF3"
+            },
             "description": "Total Inbound + Outbound traffic on a device",
             "fieldConfig": {
                 "defaults": {
@@ -546,9 +486,9 @@
             },
             "gridPos": {
                 "h": 5,
-                "w": 12,
-                "x": 12,
-                "y": 8
+                "w": 20,
+                "x": 4,
+                "y": 14
             },
             "id": 5,
             "options": {
@@ -576,7 +516,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "sum(rate(interface_in_octets{device=\"$device\"}[2m]) * 8 + rate(interface_out_octets{device=\"$device\"}[2m]) * 8)",
+                    "expr": "sum(rate(interface_ifInOctets{device=\"$device\"}[2m]) * 8 + rate(interface_ifOutOctets{device=\"$device\"}[2m]) * 8)",
                     "instant": false,
                     "legendFormat": "__auto",
                     "range": true,
@@ -587,12 +527,85 @@
             "type": "stat"
         },
         {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "PBFA97CFB590B2093"
+            },
+            "description": "Overall Memory average usage for the device",
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "thresholds"
+                    },
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "percent"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 4,
+                "x": 0,
+                "y": 15
+            },
+            "id": 4,
+            "options": {
+                "minVizHeight": 200,
+                "minVizWidth": 200,
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "showThresholdLabels": false,
+                "showThresholdMarkers": true,
+                "sizing": "auto"
+            },
+            "pluginVersion": "12.3.0",
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "P1809F7CD0C75ACF3"
+                    },
+                    "disableTextWrap": false,
+                    "editorMode": "code",
+                    "expr": "avg((mem_used_percent{device=\"$device\"} or (100 - (device_memAvailReal{device=\"$device\"} / device_memTotalReal{device=\"$device\"} * 100)) or juniper_cpu_jnxOperatingBuffer{device=\"$device\"}))",
+                    "fullMetaSearch": false,
+                    "includeNullMetadata": true,
+                    "instant": false,
+                    "legendFormat": "__auto",
+                    "range": true,
+                    "refId": "A",
+                    "useBackend": false
+                }
+            ],
+            "title": "Avg Mem",
+            "type": "gauge"
+        },
+        {
             "collapsed": false,
             "gridPos": {
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 13
+                "y": 19
             },
             "id": 9,
             "panels": [],
@@ -680,7 +693,7 @@
                 "h": 7,
                 "w": 24,
                 "x": 0,
-                "y": 14
+                "y": 20
             },
             "id": 11,
             "options": {
@@ -708,10 +721,10 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "interface_oper_status{device=\"$device\"}",
+                    "expr": "interface_ifOperStatus{device=\"$device\"}",
                     "instant": false,
                     "interval": "",
-                    "legendFormat": "{{name}}",
+                    "legendFormat": "{{ifDescr}}",
                     "range": true,
                     "refId": "A"
                 }
@@ -748,7 +761,7 @@
                 "h": 3,
                 "w": 4,
                 "x": 0,
-                "y": 21
+                "y": 27
             },
             "id": 13,
             "options": {
@@ -777,7 +790,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "count(interface_oper_status{device=\"$device\"} == 2)",
+                    "expr": "count(interface_ifOperStatus{device=\"$device\"} == 2)",
                     "instant": true,
                     "legendFormat": "__auto",
                     "range": false,
@@ -997,7 +1010,7 @@
                 "h": 6,
                 "w": 20,
                 "x": 4,
-                "y": 21
+                "y": 27
             },
             "id": 14,
             "options": {
@@ -1014,7 +1027,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "rate(interface_in_octets{device=\"$device\"}[2m]) * 8 + rate(interface_out_octets{device=\"$device\"}[2m]) * 8",
+                    "expr": "rate(interface_ifInOctets{device=\"$device\"}[2m]) * 8 + rate(interface_ifOutOctets{device=\"$device\"}[2m]) * 8",
                     "format": "table",
                     "instant": true,
                     "legendFormat": "__auto",
@@ -1028,7 +1041,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "interface_oper_status{device=\"$device\"}",
+                    "expr": "interface_ifOperStatus{device=\"$device\"}",
                     "format": "table",
                     "hide": false,
                     "instant": true,
@@ -1043,7 +1056,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "interface_admin_status{device=\"$device\"}",
+                    "expr": "interface_ifAdminStatus{device=\"$device\"}",
                     "format": "table",
                     "hide": false,
                     "instant": true,
@@ -1108,6 +1121,14 @@
                                 "aggregations": [],
                                 "operation": "groupby"
                             },
+                            "ifDescr": {
+                                "aggregations": [],
+                                "operation": "groupby"
+                            },
+                            "ifIndex": {
+                                "aggregations": [],
+                                "operation": "groupby"
+                            },
                             "intended_state": {
                                 "aggregations": [
                                     "lastNotNull"
@@ -1119,10 +1140,6 @@
                                     "lastNotNull"
                                 ],
                                 "operation": "aggregate"
-                            },
-                            "name": {
-                                "aggregations": [],
-                                "operation": "groupby"
                             }
                         }
                     }
@@ -1135,8 +1152,11 @@
                     "id": "organize",
                     "options": {
                         "excludeByName": {
+                            "collection_type": true,
                             "device": true,
-                            "sot_device.name": true
+                            "host": true,
+                            "sot_device.name": true,
+                            "source": true
                         },
                         "includeByName": {},
                         "indexByName": {},
@@ -1145,9 +1165,10 @@
                             "Value #B (lastNotNull)": "Oper State",
                             "Value #C (lastNotNull)": "Enabled",
                             "device": "Device",
+                            "ifDescr": "Interface",
+                            "ifIndex": "Index",
                             "intended_state (lastNotNull)": "Intended State",
-                            "intf_role (lastNotNull)": "Role",
-                            "name": "Interface"
+                            "intf_role (lastNotNull)": "Role"
                         }
                     }
                 }
@@ -1187,7 +1208,7 @@
                 "h": 3,
                 "w": 4,
                 "x": 0,
-                "y": 24
+                "y": 30
             },
             "id": 12,
             "options": {
@@ -1216,7 +1237,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "count(interface_oper_status{device=\"$device\"} == 1)",
+                    "expr": "count(interface_ifOperStatus{device=\"$device\"} == 1)",
                     "instant": true,
                     "legendFormat": "__auto",
                     "range": false,
@@ -1255,7 +1276,7 @@
                 "h": 3,
                 "w": 4,
                 "x": 0,
-                "y": 27
+                "y": 33
             },
             "id": 15,
             "options": {
@@ -1283,7 +1304,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg(rate(interface_in_octets{device=\"$device\"}[2m]) * 8)",
+                    "expr": "avg(rate(interface_ifInOctets{device=\"$device\"}[2m]) * 8)",
                     "instant": false,
                     "legendFormat": "__auto",
                     "range": true,
@@ -1387,7 +1408,7 @@
                 "h": 6,
                 "w": 20,
                 "x": 4,
-                "y": 27
+                "y": 33
             },
             "id": 17,
             "options": {
@@ -1412,7 +1433,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "sum(rate(interface_in_octets{device=\"$device\"}[2m]) * 8)",
+                    "expr": "sum(rate(interface_ifInOctets{device=\"$device\"}[2m]) * 8)",
                     "format": "time_series",
                     "instant": false,
                     "legendFormat": "Sum(Inbound)",
@@ -1426,7 +1447,7 @@
                     },
                     "editorMode": "code",
                     "exemplar": false,
-                    "expr": "sum(rate(interface_out_octets{device=\"$device\"}[2m]) * 8) * -1",
+                    "expr": "sum(rate(interface_ifOutOctets{device=\"$device\"}[2m]) * 8) * -1",
                     "format": "time_series",
                     "hide": false,
                     "instant": false,
@@ -1467,7 +1488,7 @@
                 "h": 3,
                 "w": 4,
                 "x": 0,
-                "y": 30
+                "y": 36
             },
             "id": 16,
             "options": {
@@ -1495,7 +1516,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg(rate(interface_out_octets{device=\"$device\"}[2m]) * 8)",
+                    "expr": "avg(rate(interface_ifOutOctets{device=\"$device\"}[2m]) * 8)",
                     "instant": false,
                     "legendFormat": "__auto",
                     "range": true,
@@ -1511,231 +1532,12 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 33
+                "y": 39
             },
             "id": 22,
             "panels": [],
-            "title": "BGP & Logs",
+            "title": "Logs",
             "type": "row"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
-            },
-            "description": "Total BGP Prefixes Accepted",
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "thresholds"
-                    },
-                    "mappings": [],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "green",
-                                "value": 0
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 6,
-                "w": 4,
-                "x": 0,
-                "y": 34
-            },
-            "id": 19,
-            "options": {
-                "colorMode": "value",
-                "graphMode": "area",
-                "justifyMode": "auto",
-                "orientation": "auto",
-                "percentChangeColorMode": "standard",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "showPercentChange": false,
-                "textMode": "auto",
-                "wideLayout": true
-            },
-            "pluginVersion": "12.3.0",
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
-                    },
-                    "editorMode": "code",
-                    "expr": "sum(bgp_prefixes_accepted{device=\"$device\"})",
-                    "instant": false,
-                    "legendFormat": "__auto",
-                    "range": true,
-                    "refId": "A"
-                }
-            ],
-            "title": "Prefixes Accepted",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
-            },
-            "description": "BGP State change over time",
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed"
-                    },
-                    "custom": {
-                        "axisPlacement": "auto",
-                        "fillOpacity": 70,
-                        "hideFrom": {
-                            "legend": false,
-                            "tooltip": false,
-                            "viz": false
-                        },
-                        "insertNulls": false,
-                        "lineWidth": 0,
-                        "spanNulls": false
-                    },
-                    "mappings": [
-                        {
-                            "options": {
-                                "1": {
-                                    "color": "light-green",
-                                    "index": 0,
-                                    "text": "ESTABLISHED"
-                                },
-                                "2": {
-                                    "color": "light-red",
-                                    "index": 1,
-                                    "text": "IDLE"
-                                },
-                                "3": {
-                                    "color": "orange",
-                                    "index": 2,
-                                    "text": "CONNECT"
-                                },
-                                "4": {
-                                    "color": "orange",
-                                    "index": 3,
-                                    "text": "ACTIVE"
-                                },
-                                "5": {
-                                    "color": "orange",
-                                    "index": 4,
-                                    "text": "CONSENT"
-                                },
-                                "6": {
-                                    "color": "orange",
-                                    "index": 5,
-                                    "text": "OPENCONFIRM"
-                                },
-                                "7": {
-                                    "color": "orange",
-                                    "index": 6,
-                                    "text": "NONEXISTENT"
-                                }
-                            },
-                            "type": "value"
-                        }
-                    ],
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "green",
-                                "value": 0
-                            }
-                        ]
-                    },
-                    "unit": "bps"
-                },
-                "overrides": [
-                    {
-                        "matcher": {
-                            "id": "byFrameRefID",
-                            "options": "A"
-                        },
-                        "properties": [
-                            {
-                                "id": "color",
-                                "value": {
-                                    "fixedColor": "light-blue",
-                                    "mode": "fixed"
-                                }
-                            }
-                        ]
-                    },
-                    {
-                        "matcher": {
-                            "id": "byFrameRefID",
-                            "options": "B"
-                        },
-                        "properties": [
-                            {
-                                "id": "color",
-                                "value": {
-                                    "fixedColor": "light-purple",
-                                    "mode": "fixed"
-                                }
-                            }
-                        ]
-                    }
-                ]
-            },
-            "gridPos": {
-                "h": 6,
-                "w": 20,
-                "x": 4,
-                "y": 34
-            },
-            "id": 20,
-            "options": {
-                "alignValue": "left",
-                "legend": {
-                    "displayMode": "list",
-                    "placement": "bottom",
-                    "showLegend": true
-                },
-                "mergeValues": true,
-                "rowHeight": 0.9,
-                "showValue": "auto",
-                "tooltip": {
-                    "hideZeros": false,
-                    "mode": "single",
-                    "sort": "none"
-                }
-            },
-            "pluginVersion": "12.3.0",
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
-                    },
-                    "editorMode": "code",
-                    "exemplar": false,
-                    "expr": "bgp_neighbor_state{device=\"$device\"}",
-                    "format": "time_series",
-                    "instant": false,
-                    "interval": "",
-                    "legendFormat": "(ASN: {{neighbor_asn}}) - {{neighbor}}",
-                    "range": true,
-                    "refId": "A"
-                }
-            ],
-            "title": "BGP States",
-            "type": "state-timeline"
         },
         {
             "datasource": {
@@ -1794,25 +1596,20 @@
         "list": [
             {
                 "current": {
-                    "text": "ceos-02",
-                    "value": "ceos-02"
+                    "text": "dockworld",
+                    "value": "dockworld"
                 },
                 "datasource": {
-                    "type": "loki",
-                    "uid": "P8E80F9AEF21F6940"
+                    "type": "prometheus",
+                    "uid": "P1809F7CD0C75ACF3"
                 },
                 "definition": "",
-                "description": "Device's name",
+                "description": "Device's name (sourced from ping targets, which covers all monitored devices)",
                 "includeAll": false,
                 "label": "Device",
                 "name": "device",
                 "options": [],
-                "query": {
-                    "label": "device",
-                    "refId": "LokiVariableQueryEditor-VariableQuery",
-                    "stream": "",
-                    "type": 1
-                },
+                "query": "label_values(ping_result_code, device)",
                 "refresh": 1,
                 "regex": "",
                 "type": "query"
@@ -1820,12 +1617,12 @@
         ]
     },
     "time": {
-        "from": "now-4h",
+        "from": "now-6h",
         "to": "now"
     },
     "timepicker": {},
-    "timezone": "",
+    "timezone": "America/Chicago",
     "title": "Device Health",
     "uid": "c78e686b-138b-4deb-b6ae-3239dc10a162",
-    "version": 2
+    "version": 7
 }
