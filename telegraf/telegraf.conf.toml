@@ -7,67 +7,9 @@ skip_processors_after_aggregators = false
 ###############################################################################
 #                            DATA COLLECTION                                  #
 ###############################################################################
-[[inputs.exec]]
-## Commands array running a python script to collect Moen Flo stats
-  commands = [["python3", "/scripts/moen_stats.py"]]
-  timeout = "10s"
-  data_format = "influx"
-  interval = "10m"
-
-# Monitors internet speed using speedtest.net service
-[[inputs.internet_speed]]
-  ## This plugin downloads many MB of data each time it is run. As such
-  ## consider setting a higher interval for this plugin to reduce the
-  ## demand on your internet connection.
-  interval = "30m"
-  
-  ## override the default metric name
-  name_override = "/internet_speed"
-
-  ## Server ID exclude filter
-  ## Allows the user to exclude or include specific server IDs received by
-  ## speedtest-go. Values in the exclude option will be skipped over. Values in
-  ## the include option are the only options that will be picked from.
-  ##
-  ## See the list of servers speedtest-go will return at:
-  ##     https://www.speedtest.net/api/js/servers?engine=js&limit=10
-  ##
-  # server_id_exclude = []
-  server_id_include = ["68610", "2391", "4557"]
-
-###############################################################################
-#                    LOCAL HOST METRICS (dockworld)                           #
-###############################################################################
-
-# CPU utilization
-[[inputs.cpu]]
-  percpu = false
-  totalcpu = true
-  collect_cpu_time = false
-  report_active = true
-  [inputs.cpu.tags]
-    device = "dockworld"
- 
-# Memory utilization
-[[inputs.mem]]
-  [inputs.mem.tags]
-    device = "dockworld"
- 
-# Local network interface counters
-# NOTE: update 'interfaces' to match your actual NIC name(s), e.g. eth0, ens18
-[[inputs.net]]
-  interfaces = ["en*", "bond0", "docker0", "tailscale0", "veth*", "br-*"]
-  ignore_protocol_stats = true
-  [inputs.net.tags]
-    device = "dockworld"
-
-###############################################################################
-#                              SNMP METRICS                                   #
-###############################################################################
-
-# --- Ubiquiti Dream Router (jryburn-fw) ---
+# --- Standard MIBs ---
 [[inputs.snmp]]
-  agents = ["192.168.0.1"]
+  agents = ["jryburn-fw", "jryburn-sw", "docklands", "dockworld"]
   version = 2
   community = "${SNMP_COMMUNITY}"
   interval = "60s"
@@ -77,13 +19,62 @@ skip_processors_after_aggregators = false
 
   [inputs.snmp.tags]
     collection_type = "snmp"
-    device = "jryburn-fw"
 
   # --- System uptime (basic reachability/health check) ---
   [[inputs.snmp.field]]
     name = "uptime"
     oid = "1.3.6.1.2.1.1.3.0"
   
+  # --- Interface table: counters + admin/oper status (base ifTable, 32-bit) ---
+  [[inputs.snmp.table]]
+    name = "interface"
+    inherit_tags = ["device"]
+    [[inputs.snmp.table.field]]
+      name = "ifIndex"
+      oid = "1.3.6.1.2.1.2.2.1.1"
+      is_tag = true
+    [[inputs.snmp.table.field]]
+      name = "ifDescr"
+      oid = "1.3.6.1.2.1.2.2.1.2"
+      is_tag = true
+    [[inputs.snmp.table.field]]
+      name = "ifAdminStatus"
+      oid = "1.3.6.1.2.1.2.2.1.7"
+    [[inputs.snmp.table.field]]
+      name = "ifOperStatus"
+      oid = "1.3.6.1.2.1.2.2.1.8"
+    [[inputs.snmp.table.field]]
+      name = "ifInOctets"
+      oid = "1.3.6.1.2.1.2.2.1.10"
+    [[inputs.snmp.table.field]]
+      name = "ifOutOctets"
+      oid = "1.3.6.1.2.1.2.2.1.16"
+    [[inputs.snmp.table.field]]
+      name = "ifInUcastPkts"
+      oid = "1.3.6.1.2.1.2.2.1.11"
+    [[inputs.snmp.table.field]]
+      name = "ifOutUcastPkts"
+      oid = "1.3.6.1.2.1.2.2.1.17"
+    [[inputs.snmp.table.field]]
+      name = "ifInErrors"
+      oid = "1.3.6.1.2.1.2.2.1.14"
+    [[inputs.snmp.table.field]]
+      name = "ifOutErrors"
+      oid = "1.3.6.1.2.1.2.2.1.20"
+
+# --- Ubiquiti & Linux ---
+[[inputs.snmp]]
+  agents = ["jryburn-fw", "docklands", "dockworld"]
+  version = 2
+  community = "${SNMP_COMMUNITY}"
+  interval = "60s"
+  timeout = "10s"
+  retries = 3
+  agent_host_tag = "source"
+
+  [inputs.snmp.tags]
+    collection_type = "snmp"
+
   # --- CPU (UCD-SNMP-MIB systemStats, already 0-100 percentages) ---
   [[inputs.snmp.field]]
     name = "cpuUser"
@@ -95,60 +86,17 @@ skip_processors_after_aggregators = false
     name = "cpuIdle"
     oid = "1.3.6.1.4.1.2021.11.11.0"
  
-  # --- Memory (UCD-SNMP-MIB memory group, values in KB) ---
+  # --- Memory (UCD-SNMP-MIB memory, values in KB need math for percentage) ---
   [[inputs.snmp.field]]
     name = "memTotalReal"
     oid = "1.3.6.1.4.1.2021.4.5.0"
   [[inputs.snmp.field]]
     name = "memAvailReal"
     oid = "1.3.6.1.4.1.2021.4.6.0"
-  [[inputs.snmp.field]]
-    name = "memTotalSwap"
-    oid = "1.3.6.1.4.1.2021.4.3.0"
-  [[inputs.snmp.field]]
-    name = "memAvailSwap"
-    oid = "1.3.6.1.4.1.2021.4.4.0"
  
-  # --- Interface table: counters + admin/oper status (base ifTable, 32-bit) ---
-  [[inputs.snmp.table]]
-    name = "interface"
-    inherit_tags = ["device"]
-    [[inputs.snmp.table.field]]
-      name = "ifIndex"
-      oid = "1.3.6.1.2.1.2.2.1.1"
-      is_tag = true
-    [[inputs.snmp.table.field]]
-      name = "ifDescr"
-      oid = "1.3.6.1.2.1.2.2.1.2"
-      is_tag = true
-    [[inputs.snmp.table.field]]
-      name = "ifAdminStatus"
-      oid = "1.3.6.1.2.1.2.2.1.7"
-    [[inputs.snmp.table.field]]
-      name = "ifOperStatus"
-      oid = "1.3.6.1.2.1.2.2.1.8"
-    [[inputs.snmp.table.field]]
-      name = "ifInOctets"
-      oid = "1.3.6.1.2.1.2.2.1.10"
-    [[inputs.snmp.table.field]]
-      name = "ifOutOctets"
-      oid = "1.3.6.1.2.1.2.2.1.16"
-    [[inputs.snmp.table.field]]
-      name = "ifInUcastPkts"
-      oid = "1.3.6.1.2.1.2.2.1.11"
-    [[inputs.snmp.table.field]]
-      name = "ifOutUcastPkts"
-      oid = "1.3.6.1.2.1.2.2.1.17"
-    [[inputs.snmp.table.field]]
-      name = "ifInErrors"
-      oid = "1.3.6.1.2.1.2.2.1.14"
-    [[inputs.snmp.table.field]]
-      name = "ifOutErrors"
-      oid = "1.3.6.1.2.1.2.2.1.20"
-
 # --- JUNOS device (jryburn-sw) ---
 [[inputs.snmp]]
-  agents = ["192.168.0.2"]
+  agents = ["jryburn-sw"]
   version = 2
   community = "${SNMP_COMMUNITY}"
   interval = "60s"
@@ -158,65 +106,21 @@ skip_processors_after_aggregators = false
 
   [inputs.snmp.tags]
     collection_type = "snmp"
-    device = "jryburn-sw"
 
-  # --- System uptime (basic reachability/health check) ---
-  [[inputs.snmp.field]]
-    name = "uptime"
-    # sysUpTime
-    oid = "1.3.6.1.2.1.1.3.0"
-
-  # --- CPU utilization (JUNIPER-MIB jnxOperatingTable) ---
+  # --- CPU & Memory utilization (JUNIPER-MIB jnxOperatingTable) already 0-100 percentages ---
   [[inputs.snmp.table]]
-    name = "juniper_cpu"
+    name = "system"
     inherit_tags = ["device"]
     [[inputs.snmp.table.field]]
-      name = "jnxOperatingDescr"
-      oid = "1.3.6.1.4.1.2636.3.1.13.1.5"
+      name = "name"
+      oid = "1.3.6.1.4.1.2636.3.1.13.1.5" # jnxOperatingDescr
       is_tag = true
     [[inputs.snmp.table.field]]
-      name = "jnxOperatingCPU"
-      oid = "1.3.6.1.4.1.2636.3.1.13.1.8"
+      name = "cpu_used_percent"
+      oid = "1.3.6.1.4.1.2636.3.1.13.1.8" # jnxOperatingCPU
     [[inputs.snmp.table.field]]
-      name = "jnxOperatingBuffer"
-      oid = "1.3.6.1.4.1.2636.3.1.13.1.11"
- 
-  # --- Interface table: counters + admin/oper status (base ifTable, 32-bit) ---
-  [[inputs.snmp.table]]
-    name = "interface"
-    inherit_tags = ["device"]
-    [[inputs.snmp.table.field]]
-      name = "ifIndex"
-      oid = "1.3.6.1.2.1.2.2.1.1"
-      is_tag = true
-    [[inputs.snmp.table.field]]
-      name = "ifDescr"
-      oid = "1.3.6.1.2.1.2.2.1.2"
-      is_tag = true
-    [[inputs.snmp.table.field]]
-      name = "ifAdminStatus"
-      oid = "1.3.6.1.2.1.2.2.1.7"
-    [[inputs.snmp.table.field]]
-      name = "ifOperStatus"
-      oid = "1.3.6.1.2.1.2.2.1.8"
-    [[inputs.snmp.table.field]]
-      name = "ifInOctets"
-      oid = "1.3.6.1.2.1.2.2.1.10"
-    [[inputs.snmp.table.field]]
-      name = "ifOutOctets"
-      oid = "1.3.6.1.2.1.2.2.1.16"
-    [[inputs.snmp.table.field]]
-      name = "ifInUcastPkts"
-      oid = "1.3.6.1.2.1.2.2.1.11"
-    [[inputs.snmp.table.field]]
-      name = "ifOutUcastPkts"
-      oid = "1.3.6.1.2.1.2.2.1.17"
-    [[inputs.snmp.table.field]]
-      name = "ifInErrors"
-      oid = "1.3.6.1.2.1.2.2.1.14"
-    [[inputs.snmp.table.field]]
-      name = "ifOutErrors"
-      oid = "1.3.6.1.2.1.2.2.1.20"
+      name = "mem_used_percent"
+      oid = "1.3.6.1.4.1.2636.3.1.13.1.11" # jnxOperatingBuffer
 
 ###############################################################################
 #                               WATCHERS                                      #
@@ -298,16 +202,21 @@ skip_processors_after_aggregators = false
 ##############################################################################
 [[processors.rename]]
   [[processors.rename.replace]]
-    tag = "agent_host"
+    tag = "source"
     dest = "device"
 
   [[processors.rename.replace]]
     measurement = "snmp"
-    dest = "device"
+    dest = "system"
 
   [[processors.rename.replace]]
     tag = "url"
     dest = "device"
+
+# Convert the raw UCD-SNMP-MIB memory values into a percentage
+[[processors.starlark]]
+  namepass = ["system"]
+  script = "/scripts/telegraf_percent.star"
 
 ##############################################################################
 #                            DATA OUTPUT                                     #
@@ -319,12 +228,9 @@ skip_processors_after_aggregators = false
 #     data_format = "influx" # Data format to output.
 #     influx_sort_fields = false
 
-# A plugin that can transmit metrics to an influx endpoint
-[[outputs.influxdb_v2]]
-   urls  = ["${KENTIK_API_ENDPOINT}"]
-   http_headers = {"X-CH-Auth-Email" = "${KENTIK_API_EMAIL}", "X-CH-Auth-API-Token" = "${KENTIK_API_TOKEN}"}
-   user_agent = "kentik"
-
 [[outputs.prometheus_client]]
   # HTTP port to listen on
   listen = ":9004"
+  collectors_exclude = ["gocollector", "process"]
+  # Drop the original fields that were used to calculate the new percentage fields, since they are no longer needed
+  fieldexclude = ["cpuUser", "cpuSystem", "cpuIdle", "memTotalReal", "memAvailReal"]

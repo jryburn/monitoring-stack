@@ -7,17 +7,14 @@ services:
       - KENTIK_API_ENDPOINT=https://grpc.api.kentik.com/kmetrics/v202207/metrics
       - KENTIK_API_TOKEN=${KENTIK_API_TOKEN}
       - KENTIK_API_EMAIL=${KENTIK_API_EMAIL}
-      - MOEN_USER=${MOEN_USER}
-      - MOEN_PASS=${MOEN_PASS}
       - SNMP_COMMUNITY=${SNMP_COMMUNITY}
     volumes:
       - '/home/jryburn/monitoring-stack/telegraf/telegraf.conf.toml:/etc/telegraf/telegraf.conf'
       # Mount script into the container
       - '/home/jryburn/monitoring-stack/telegraf/scripts:/scripts'
     restart: unless-stopped
-    network_mode: host
-    # Install Python + dependencies every time the container starts
-    entrypoint: /bin/sh -c "apt-get update && apt-get install -y python3 python3-pip && pip3 install pyflowater retry --break-system-packages && /entrypoint.sh telegraf"
+    ports:
+      - 9004:9004
 
   prometheus:
     container_name: prometheus 

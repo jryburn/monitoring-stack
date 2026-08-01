@@ -7,8 +7,18 @@ scrape_configs:
     scrape_interval: 15s
     static_configs:
       - targets: ["localhost:9090"]
+    # filter out unwanted metrics (e.g. Go runtime stats) from the output
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "(go_.*|process_.*|prometheus_.*|up|scrape_.*|net_.*)"
+        action: drop
 
   - job_name: telegraf
     scrape_interval: 15s
     static_configs:
       - targets: ["dockworld.ryburn.org:9004"]
+    # filter out unwanted metrics (e.g. Go runtime stats) from the output
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: "(promhttp_.*|scrape_.*|up)"
+        action: drop

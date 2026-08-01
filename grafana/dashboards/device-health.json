@@ -133,7 +133,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "CPU and Memory usage in average for available cores on the device",
             "fieldConfig": {
@@ -221,7 +221,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg((cpu_usage_active{device=\"$device\",cpu=\"cpu-total\"} or (100 - device_cpuIdle{device=\"$device\"}) or juniper_cpu_jnxOperatingCPU{device=\"$device\"}))",
+                    "expr": "avg(system_cpu_used_percent{device=\"$device\"})",
                     "instant": false,
                     "legendFormat": "CPU Usage",
                     "range": true,
@@ -233,7 +233,7 @@
                         "uid": "P1809F7CD0C75ACF3"
                     },
                     "editorMode": "code",
-                    "expr": "avg((mem_used_percent{device=\"$device\"} or (100 - (device_memAvailReal{device=\"$device\"} / device_memTotalReal{device=\"$device\"} * 100)) or juniper_cpu_jnxOperatingBuffer{device=\"$device\"}))",
+                    "expr": "avg(system_mem_used_percent{device=\"$device\"})",
                     "hide": false,
                     "instant": false,
                     "legendFormat": "Memory Usage",
@@ -302,7 +302,7 @@
                     },
                     "disableTextWrap": false,
                     "editorMode": "builder",
-                    "expr": "device_uptime{device=\"$device\"}",
+                    "expr": "system_uptime{device=\"$device\"}",
                     "fullMetaSearch": false,
                     "includeNullMetadata": true,
                     "instant": false,
@@ -318,7 +318,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Average Latency of a device",
             "fieldConfig": {
@@ -389,7 +389,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Overall CPU average usage for the device",
             "fieldConfig": {
@@ -446,7 +446,7 @@
                     },
                     "disableTextWrap": false,
                     "editorMode": "code",
-                    "expr": "avg((cpu_usage_active{device=\"$device\",cpu=\"cpu-total\"} or (100 - device_cpuIdle{device=\"$device\"}) or juniper_cpu_jnxOperatingCPU{device=\"$device\"}))",
+                    "expr": "avg(system_cpu_used_percent{device=\"$device\"})",
                     "fullMetaSearch": false,
                     "includeNullMetadata": true,
                     "instant": false,
@@ -462,7 +462,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Total Inbound + Outbound traffic on a device",
             "fieldConfig": {
@@ -586,7 +586,7 @@
                     },
                     "disableTextWrap": false,
                     "editorMode": "code",
-                    "expr": "avg((mem_used_percent{device=\"$device\"} or (100 - (device_memAvailReal{device=\"$device\"} / device_memTotalReal{device=\"$device\"} * 100)) or juniper_cpu_jnxOperatingBuffer{device=\"$device\"}))",
+                    "expr": "avg(system_mem_used_percent{device=\"$device\"})",
                     "fullMetaSearch": false,
                     "includeNullMetadata": true,
                     "instant": false,
@@ -615,7 +615,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Interfaces State change over time",
             "fieldConfig": {
@@ -735,7 +735,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Total Interfaces Down",
             "fieldConfig": {
@@ -973,34 +973,26 @@
                     {
                         "matcher": {
                             "id": "byName",
-                            "options": "Intended State"
+                            "options": "Errors"
                         },
                         "properties": [
                             {
                                 "id": "custom.cellOptions",
                                 "value": {
-                                    "type": "color-background"
+                                    "mode": "lcd",
+                                    "type": "gauge",
+                                    "valueDisplayMode": "text"
                                 }
                             },
                             {
-                                "id": "mappings",
-                                "value": [
-                                    {
-                                        "options": {
-                                            "lab-active": {
-                                                "color": "light-blue",
-                                                "index": 0,
-                                                "text": "Active"
-                                            },
-                                            "lab-suspended": {
-                                                "color": "#8e948e",
-                                                "index": 1,
-                                                "text": "Suspended"
-                                            }
-                                        },
-                                        "type": "value"
-                                    }
-                                ]
+                                "id": "color",
+                                "value": {
+                                    "mode": "continuous-GrYlRd"
+                                }
+                            },
+                            {
+                                "id": "noValue",
+                                "value": "N/A"
                             }
                         ]
                     }
@@ -1023,7 +1015,7 @@
                 {
                     "datasource": {
                         "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
+                        "uid": "PBFA97CFB590B2093"
                     },
                     "editorMode": "code",
                     "exemplar": false,
@@ -1032,12 +1024,27 @@
                     "instant": true,
                     "legendFormat": "__auto",
                     "range": false,
-                    "refId": "A"
+                    "refId": "Traffic"
                 },
                 {
                     "datasource": {
                         "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
+                        "uid": "PBFA97CFB590B2093"
+                    },
+                    "editorMode": "code",
+                    "exemplar": false,
+                    "expr": "rate(interface_ifInErrors{device=\"$device\"}[2m]) * 8 + rate(interface_ifOutErrors{device=\"$device\"}[2m]) * 8",
+                    "format": "table",
+                    "hide": false,
+                    "instant": true,
+                    "legendFormat": "__auto",
+                    "range": false,
+                    "refId": "Errors"
+                },
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "PBFA97CFB590B2093"
                     },
                     "editorMode": "code",
                     "exemplar": false,
@@ -1047,12 +1054,12 @@
                     "instant": true,
                     "legendFormat": "__auto",
                     "range": false,
-                    "refId": "B"
+                    "refId": "Oper Status"
                 },
                 {
                     "datasource": {
                         "type": "prometheus",
-                        "uid": "P1809F7CD0C75ACF3"
+                        "uid": "PBFA97CFB590B2093"
                     },
                     "editorMode": "code",
                     "exemplar": false,
@@ -1062,36 +1069,11 @@
                     "instant": true,
                     "legendFormat": "__auto",
                     "range": false,
-                    "refId": "C"
-                },
-                {
-                    "aliasBy": "",
-                    "annotationTags": "",
-                    "annotationText": "",
-                    "annotationTitle": "",
-                    "constant": 6.5,
-                    "dataPath": "interfaces",
-                    "datasource": {
-                        "type": "fifemon-graphql-datasource",
-                        "uid": "P6F0309FEA1DB13F7"
-                    },
-                    "endTimePath": "endTime",
-                    "groupBy": "",
-                    "hide": false,
-                    "queryText": "{\n  interfaces(device: \"$device\", label__n: \"loopback\") {\n    name\n    label\n    sot_device: device {\n      name\n    }\n    sot_intended_state: status {\n      name\n    }\n  }\n}",
-                    "refId": "D",
-                    "timePath": ""
+                    "refId": "Enabled"
                 }
             ],
             "title": "Interfaces Detail",
             "transformations": [
-                {
-                    "id": "renameByRegex",
-                    "options": {
-                        "regex": "sot_(.*)\\.name",
-                        "renamePattern": "$1"
-                    }
-                },
                 {
                     "id": "groupBy",
                     "options": {
@@ -1101,7 +1083,7 @@
                             },
                             "Value #A": {
                                 "aggregations": [
-                                    "lastNotNull"
+                                    "mean"
                                 ],
                                 "operation": "aggregate"
                             },
@@ -1114,6 +1096,36 @@
                             "Value #C": {
                                 "aggregations": [
                                     "lastNotNull"
+                                ],
+                                "operation": "aggregate"
+                            },
+                            "Value #D": {
+                                "aggregations": [
+                                    "sum"
+                                ],
+                                "operation": "aggregate"
+                            },
+                            "Value #Enabled": {
+                                "aggregations": [
+                                    "lastNotNull"
+                                ],
+                                "operation": "aggregate"
+                            },
+                            "Value #Errors": {
+                                "aggregations": [
+                                    "sum"
+                                ],
+                                "operation": "aggregate"
+                            },
+                            "Value #Oper Status": {
+                                "aggregations": [
+                                    "lastNotNull"
+                                ],
+                                "operation": "aggregate"
+                            },
+                            "Value #Traffic": {
+                                "aggregations": [
+                                    "mean"
                                 ],
                                 "operation": "aggregate"
                             },
@@ -1162,8 +1174,14 @@
                         "indexByName": {},
                         "renameByName": {
                             "Value #A (lastNotNull)": "Traffic",
+                            "Value #A (mean)": "Traffic",
                             "Value #B (lastNotNull)": "Oper State",
                             "Value #C (lastNotNull)": "Enabled",
+                            "Value #D (sum)": "Errors",
+                            "Value #Enabled (lastNotNull)": "Enabled",
+                            "Value #Errors (sum)": "Errors",
+                            "Value #Oper Status (lastNotNull)": "Oper State",
+                            "Value #Traffic (mean)": "Traffic",
                             "device": "Device",
                             "ifDescr": "Interface",
                             "ifIndex": "Index",
@@ -1178,7 +1196,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Total Interfaces Up",
             "fieldConfig": {
@@ -1250,7 +1268,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Average Inbound Traffic",
             "fieldConfig": {
@@ -1317,7 +1335,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Interfaces Traffic over time (negative values are outbound traffic)",
             "fieldConfig": {
@@ -1462,7 +1480,7 @@
         {
             "datasource": {
                 "type": "prometheus",
-                "uid": "P1809F7CD0C75ACF3"
+                "uid": "PBFA97CFB590B2093"
             },
             "description": "Average Outbound Traffic",
             "fieldConfig": {
@@ -1601,7 +1619,7 @@
                 },
                 "datasource": {
                     "type": "prometheus",
-                    "uid": "P1809F7CD0C75ACF3"
+                    "uid": "PBFA97CFB590B2093"
                 },
                 "definition": "",
                 "description": "Device's name (sourced from ping targets, which covers all monitored devices)",
@@ -1624,5 +1642,5 @@
     "timezone": "America/Chicago",
     "title": "Device Health",
     "uid": "c78e686b-138b-4deb-b6ae-3239dc10a162",
-    "version": 7
+    "version": 2
 }
