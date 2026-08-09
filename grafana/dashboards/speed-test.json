@@ -936,7 +936,10 @@
   ],
   "preload": false,
   "schemaVersion": 42,
-  "tags": [],
+  "tags": [
+    "kentik",
+    "network"
+  ],
   "templating": {
     "list": [
       {
@@ -972,6 +975,5 @@
   "timezone": "browser",
   "title": "Speed Test",
   "uid": "ad5k6gd",
-  "version": 1,
-  "weekStart": ""
+  "version": 2
 }
