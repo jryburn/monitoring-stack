@@ -1,0 +1,977 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 7,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "Mbps",
+          "mappings": [],
+          "max": 1000,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
+      "id": 3,
+      "interval": "30m",
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false,
+        "sizing": "auto",
+        "text": {}
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "download"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "max",
+              "metric": "download"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Download",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "Mbps",
+          "mappings": [],
+          "max": 1000,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
+      "id": 4,
+      "interval": "30m",
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false,
+        "sizing": "auto",
+        "text": {}
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "upload"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "upload"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Download",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "ms",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "#EAB839",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 100
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
+      "id": 5,
+      "interval": "30m",
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false,
+        "sizing": "auto",
+        "text": {}
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "latency"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "latency"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Ping",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "displayName": "%",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "#EAB839",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 50
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
+      "id": 6,
+      "interval": "30m",
+      "options": {
+        "minVizHeight": 75,
+        "minVizWidth": 75,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false,
+        "sizing": "auto",
+        "text": {}
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "packet_loss"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "packet_loss"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Packet Loss",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "Mbps",
+            "axisPlacement": "left",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "max": 1000,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 6
+      },
+      "id": 1,
+      "interval": "30m",
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "download"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "max",
+              "metric": "download"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Download",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "Mbps",
+            "axisPlacement": "left",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "max": 1000,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 6
+      },
+      "id": 2,
+      "interval": "30m",
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "upload"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "upload"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Upload",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "ms",
+            "axisPlacement": "left",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "#EAB839",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 100
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "id": 7,
+      "interval": "30m",
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "latency"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "latency"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Ping",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "kentik-connect-datasource",
+        "uid": "dftwbwaw3s2rkf"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "%",
+            "axisPlacement": "left",
+            "barAlignment": 0,
+            "barWidthFactor": 0.6,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "showValues": false,
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": 0
+              },
+              {
+                "color": "#EAB839",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 50
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "id": 10,
+      "interval": "30m",
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "hideZeros": false,
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "12.3.0",
+      "targets": [
+        {
+          "aliasBy": "",
+          "datasource": {
+            "type": "kentik-connect-datasource",
+            "uid": "dftwbwaw3s2rkf"
+          },
+          "dimensions": [
+            "host"
+          ],
+          "filterConnector": "All",
+          "filterGroups": [
+            {
+              "connector": "All",
+              "filters": [
+                {
+                  "filter_field": "host",
+                  "filter_value": "$Speedtest_devices",
+                  "operator": "="
+                }
+              ],
+              "not": false
+            }
+          ],
+          "limit": 8,
+          "measurement": "/metrics/internet_speed",
+          "metrics": [
+            "packet_loss"
+          ],
+          "prefix": "",
+          "queryType": "ude",
+          "refId": "A",
+          "rollups": [
+            {
+              "fn": "avg",
+              "metric": "packet_loss"
+            }
+          ],
+          "vizType": 1
+        }
+      ],
+      "title": "Packet Loss",
+      "type": "timeseries"
+    }
+  ],
+  "preload": false,
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": "dockworld",
+          "value": "dockworld"
+        },
+        "description": "",
+        "name": "Speedtest_devices",
+        "options": [
+          {
+            "selected": true,
+            "text": "dockworld",
+            "value": "dockworld"
+          },
+          {
+            "selected": false,
+            "text": "lake-rpi",
+            "value": "lake-rpi"
+          }
+        ],
+        "query": "dockworld, lake-rpi",
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Speed Test",
+  "uid": "ad5k6gd",
+  "version": 1,
+  "weekStart": ""
+}
