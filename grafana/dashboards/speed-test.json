@@ -24,7 +24,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -76,10 +76,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -91,7 +91,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -143,10 +143,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -158,7 +158,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -216,10 +216,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -231,7 +231,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -289,10 +289,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -304,7 +304,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -390,10 +390,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -405,7 +405,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -491,10 +491,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -506,7 +506,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -594,10 +594,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -609,7 +609,7 @@
     {
       "datasource": {
         "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
+        "uid": "${DS_PROMETHEUS}"
       },
       "fieldConfig": {
         "defaults": {
@@ -697,10 +697,10 @@
         {
           "datasource": {
             "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
+            "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "expr": "last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -719,6 +719,18 @@
   "templating": {
     "list": [
       {
+        "hide": 0,
+        "includeAll": false,
+        "label": "Prometheus datasource",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
         "allowCustomValue": false,
         "current": {
           "text": "dockworld.ryburn.org:9004",
@@ -726,7 +738,7 @@
         },
         "datasource": {
           "type": "prometheus",
-          "uid": "PBFA97CFB590B2093"
+          "uid": "${DS_PROMETHEUS}"
         },
         "definition": "label_values(internet_speed_download{job=\"telegraf\"}, instance)",
         "description": "Prometheus scrape instance running Telegraf speed tests",
