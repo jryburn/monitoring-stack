@@ -26,7 +26,7 @@ skip_processors_after_aggregators = false
   ##     https://www.speedtest.net/api/js/servers?engine=js&limit=10
   ##
   # server_id_exclude = []
-  server_id_include = ["68610", "2391", "4557"]
+  server_id_include = ["68610", "68865"]
 
 # --- Standard MIBs ---
 [[inputs.snmp]]
