@@ -23,8 +23,8 @@
   "panels": [
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -74,43 +74,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "download"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "max",
-              "metric": "download"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Download",
@@ -118,8 +90,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -169,52 +141,24 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "upload"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "upload"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
-      "title": "Download",
+      "title": "Upload",
       "type": "gauge"
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -270,43 +214,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "latency"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "latency"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Ping",
@@ -314,8 +230,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -371,43 +287,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "packet_loss"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "packet_loss"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Packet Loss",
@@ -415,8 +303,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -500,43 +388,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "download"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "max",
-              "metric": "download"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Download",
@@ -544,8 +404,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -629,43 +489,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "upload"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "upload"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Upload",
@@ -673,8 +505,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -760,43 +592,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "latency"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "latency"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Ping",
@@ -804,8 +608,8 @@
     },
     {
       "datasource": {
-        "type": "kentik-connect-datasource",
-        "uid": "dftwbwaw3s2rkf"
+        "type": "prometheus",
+        "uid": "PBFA97CFB590B2093"
       },
       "fieldConfig": {
         "defaults": {
@@ -891,43 +695,15 @@
       "pluginVersion": "12.3.0",
       "targets": [
         {
-          "aliasBy": "",
           "datasource": {
-            "type": "kentik-connect-datasource",
-            "uid": "dftwbwaw3s2rkf"
+            "type": "prometheus",
+            "uid": "PBFA97CFB590B2093"
           },
-          "dimensions": [
-            "host"
-          ],
-          "filterConnector": "All",
-          "filterGroups": [
-            {
-              "connector": "All",
-              "filters": [
-                {
-                  "filter_field": "host",
-                  "filter_value": "$Speedtest_devices",
-                  "operator": "="
-                }
-              ],
-              "not": false
-            }
-          ],
-          "limit": 8,
-          "measurement": "/metrics/internet_speed",
-          "metrics": [
-            "packet_loss"
-          ],
-          "prefix": "",
-          "queryType": "ude",
-          "refId": "A",
-          "rollups": [
-            {
-              "fn": "avg",
-              "metric": "packet_loss"
-            }
-          ],
-          "vizType": 1
+          "editorMode": "code",
+          "expr": "internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}",
+          "legendFormat": "{{instance}}",
+          "range": true,
+          "refId": "A"
         }
       ],
       "title": "Packet Loss",
@@ -945,25 +721,23 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "dockworld",
-          "value": "dockworld"
+          "text": "dockworld.ryburn.org:9004",
+          "value": "dockworld.ryburn.org:9004"
         },
-        "description": "",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "PBFA97CFB590B2093"
+        },
+        "definition": "label_values(internet_speed_download{job=\"telegraf\"}, instance)",
+        "description": "Prometheus scrape instance running Telegraf speed tests",
+        "includeAll": false,
+        "label": "Speedtest instance",
         "name": "Speedtest_devices",
-        "options": [
-          {
-            "selected": true,
-            "text": "dockworld",
-            "value": "dockworld"
-          },
-          {
-            "selected": false,
-            "text": "lake-rpi",
-            "value": "lake-rpi"
-          }
-        ],
-        "query": "dockworld, lake-rpi",
-        "type": "custom"
+        "options": [],
+        "query": "label_values(internet_speed_download{job=\"telegraf\"}, instance)",
+        "refresh": 1,
+        "regex": "",
+        "type": "query"
       }
     ]
   },

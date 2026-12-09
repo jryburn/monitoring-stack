@@ -15,7 +15,7 @@ skip_processors_after_aggregators = false
   interval = "30m"
   
   ## override the default metric name
-  name_override = "/internet_speed"
+  name_override = "internet_speed"
 
   ## Server ID exclude filter
   ## Allows the user to exclude or include specific server IDs received by
