@@ -7,6 +7,27 @@ skip_processors_after_aggregators = false
 ###############################################################################
 #                            DATA COLLECTION                                  #
 ###############################################################################
+# Monitors internet speed using speedtest.net service
+[[inputs.internet_speed]]
+  ## This plugin downloads many MB of data each time it is run. As such
+  ## consider setting a higher interval for this plugin to reduce the
+  ## demand on your internet connection.
+  interval = "30m"
+  
+  ## override the default metric name
+  name_override = "/internet_speed"
+
+  ## Server ID exclude filter
+  ## Allows the user to exclude or include specific server IDs received by
+  ## speedtest-go. Values in the exclude option will be skipped over. Values in
+  ## the include option are the only options that will be picked from.
+  ##
+  ## See the list of servers speedtest-go will return at:
+  ##     https://www.speedtest.net/api/js/servers?engine=js&limit=10
+  ##
+  # server_id_exclude = []
+  server_id_include = ["68610", "2391", "4557"]
+
 # --- Standard MIBs ---
 [[inputs.snmp]]
   agents = ["jryburn-fw", "jryburn-sw", "docklands", "dockworld"]
