@@ -35,7 +35,7 @@ skip_processors_after_aggregators = false
 
 # --- Standard MIBs ---
 [[inputs.snmp]]
-  agents = ["jryburn-fw", "jryburn-sw", "docklands", "dockworld"]
+  agents = ["jryburn-fw.ryburn.org", "jryburn-sw.ryburn.org", "docklands.ryburn.org", "dockworld.ryburn.org"]
   version = 2
   community = "${SNMP_COMMUNITY}"
   interval = "60s"
@@ -90,7 +90,7 @@ skip_processors_after_aggregators = false
 
 # --- Ubiquiti & Linux ---
 [[inputs.snmp]]
-  agents = ["jryburn-fw", "docklands", "dockworld"]
+  agents = ["jryburn-fw.ryburn.org", "docklands.ryburn.org", "dockworld.ryburn.org"]
   version = 2
   community = "${SNMP_COMMUNITY}"
   interval = "60s"
@@ -122,7 +122,7 @@ skip_processors_after_aggregators = false
  
 # --- JUNOS device (jryburn-sw) ---
 [[inputs.snmp]]
-  agents = ["jryburn-sw"]
+  agents = ["jryburn-sw.ryburn.org"]
   version = 2
   community = "${SNMP_COMMUNITY}"
   interval = "60s"
@@ -156,7 +156,7 @@ skip_processors_after_aggregators = false
   count = 3
   ping_interval = 1.0
   timeout = 5.0
-  urls = ["jryburn-fw", "jryburn-sw", "docklands", "dockworld"]
+  urls = ["jryburn-fw.ryburn.org", "jryburn-sw.ryburn.org", "docklands.ryburn.org", "dockworld.ryburn.org"]
 
   [inputs.ping.tags]
     collection_type = "ping"
@@ -238,6 +238,23 @@ skip_processors_after_aggregators = false
   [[processors.rename.replace]]
     tag = "url"
     dest = "device"
+
+# The SNMP and ping targets are configured as FQDNs so they resolve from inside
+# the container, but only the short hostname should show up in the labels. This
+# trims the domain from the raw tags (source/url) and from the renamed tag
+# (device), so it works no matter which order the processors run in.
+[[processors.strings]]
+  [[processors.strings.trim_suffix]]
+    tag = "source"
+    suffix = ".ryburn.org"
+
+  [[processors.strings.trim_suffix]]
+    tag = "url"
+    suffix = ".ryburn.org"
+
+  [[processors.strings.trim_suffix]]
+    tag = "device"
+    suffix = ".ryburn.org"
 
 # Convert the raw UCD-SNMP-MIB memory values into a percentage
 [[processors.starlark]]
