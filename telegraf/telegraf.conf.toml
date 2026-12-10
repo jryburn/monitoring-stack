@@ -33,7 +33,7 @@ skip_processors_after_aggregators = false
   ## Defaults to "Home"; set TELEGRAF_LOCATION in the container's environment
   ## (e.g. TELEGRAF_LOCATION=Lake) to override it for another deployment.
   [inputs.internet_speed.tags]
-    location = "${TELEGRAF_LOCATION:-Home}"
+    telegraf_location = "${TELEGRAF_LOCATION:-Home}"
 
 # --- Standard MIBs ---
 [[inputs.snmp]]
