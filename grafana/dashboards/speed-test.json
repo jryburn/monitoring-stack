@@ -80,8 +80,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (location) (last_over_time(internet_speed_download{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "max by (telegraf_location, location) (last_over_time(internet_speed_download{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -148,8 +148,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (location) (last_over_time(internet_speed_upload{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "max by (telegraf_location, location) (last_over_time(internet_speed_upload{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -222,8 +222,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "avg by (location) (last_over_time(internet_speed_latency{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "avg by (telegraf_location, location) (last_over_time(internet_speed_latency{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -323,8 +323,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (location) (last_over_time(internet_speed_download{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "max by (telegraf_location, location) (last_over_time(internet_speed_download{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -424,8 +424,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (location) (last_over_time(internet_speed_upload{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "max by (telegraf_location, location) (last_over_time(internet_speed_upload{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -527,8 +527,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "avg by (location) (last_over_time(internet_speed_latency{job=\"telegraf\",location=~\"$location\"}[1h]))",
-          "legendFormat": "{{location}}",
+          "expr": "avg by (telegraf_location, location) (last_over_time(internet_speed_latency{job=\"telegraf\",telegraf_location=~\"$telegraf_location\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{telegraf_location}} - {{location}}",
           "range": true,
           "refId": "A"
         }
@@ -571,15 +571,43 @@
           "type": "prometheus",
           "uid": "${DS_PROMETHEUS}"
         },
-        "definition": "label_values(internet_speed_download{job=\"telegraf\"}, location)",
-        "description": "Where the Telegraf instance running the speed test is located (set by the location tag in telegraf.conf.toml)",
+        "definition": "label_values(internet_speed_download{job=\"telegraf\"}, telegraf_location)",
+        "description": "Where the Telegraf instance running the speed test is located (set by the telegraf_location tag in telegraf.conf.toml)",
         "hide": 0,
         "includeAll": true,
         "label": "Location",
         "multi": true,
+        "name": "telegraf_location",
+        "options": [],
+        "query": "label_values(internet_speed_download{job=\"telegraf\"}, telegraf_location)",
+        "refresh": 2,
+        "regex": "",
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "current": {
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "${DS_PROMETHEUS}"
+        },
+        "definition": "label_values(internet_speed_download{job=\"telegraf\",telegraf_location=~\"$telegraf_location\"}, location)",
+        "description": "Location of the speedtest.net server used for the test (set by the internet_speed plugin)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Server location",
+        "multi": true,
         "name": "location",
         "options": [],
-        "query": "label_values(internet_speed_download{job=\"telegraf\"}, location)",
+        "query": "label_values(internet_speed_download{job=\"telegraf\",telegraf_location=~\"$telegraf_location\"}, location)",
         "refresh": 2,
         "regex": "",
         "sort": 1,
@@ -595,5 +623,5 @@
   "timezone": "browser",
   "title": "Speed Test",
   "uid": "ad5k6gd",
-  "version": 3
+  "version": 4
 }
