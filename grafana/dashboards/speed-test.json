@@ -79,7 +79,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "max by (instance) (last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -146,7 +146,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "max by (instance) (last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -219,7 +219,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "avg by (instance) (last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -292,7 +292,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "avg by (instance) (last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -393,7 +393,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "max by (instance) (last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -494,7 +494,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "max by (instance) (last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -597,7 +597,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "avg by (instance) (last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
@@ -700,7 +700,7 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h])",
+          "expr": "avg by (instance) (last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
           "legendFormat": "{{instance}}",
           "range": true,
           "refId": "A"
