@@ -28,12 +28,10 @@ skip_processors_after_aggregators = false
   # server_id_exclude = []
   server_id_include = ["68610", "68865"]
 
-  ## Where this Telegraf instance lives. Becomes the "location" label in
+  ## Where this Telegraf instance lives. Becomes the "telegraf_location" label in
   ## Prometheus and drives the Location selector on the Speed Test dashboard.
-  ## Defaults to "Home"; set TELEGRAF_LOCATION in the container's environment
-  ## (e.g. TELEGRAF_LOCATION=Lake) to override it for another deployment.
   [inputs.internet_speed.tags]
-    telegraf_location = "${TELEGRAF_LOCATION:-Home}"
+    telegraf_location = "Home"
 
 # --- Standard MIBs ---
 [[inputs.snmp]]
