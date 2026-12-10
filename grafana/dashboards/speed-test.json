@@ -31,7 +31,7 @@
           "color": {
             "mode": "thresholds"
           },
-          "displayName": "Mbps",
+          "decimals": 1,
           "mappings": [],
           "max": 1000,
           "min": 0,
@@ -40,16 +40,17 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               }
             ]
-          }
+          },
+          "unit": "suffix: Mbps"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 6,
-        "w": 6,
+        "w": 8,
         "x": 0,
         "y": 0
       },
@@ -79,8 +80,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "max by (location) (last_over_time(internet_speed_download{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
@@ -98,7 +99,7 @@
           "color": {
             "mode": "thresholds"
           },
-          "displayName": "Mbps",
+          "decimals": 1,
           "mappings": [],
           "max": 1000,
           "min": 0,
@@ -107,17 +108,18 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               }
             ]
-          }
+          },
+          "unit": "suffix: Mbps"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 6,
-        "w": 6,
-        "x": 6,
+        "w": 8,
+        "x": 8,
         "y": 0
       },
       "id": 4,
@@ -146,8 +148,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "max by (location) (last_over_time(internet_speed_upload{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
@@ -165,14 +167,14 @@
           "color": {
             "mode": "thresholds"
           },
-          "displayName": "ms",
+          "decimals": 1,
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "#EAB839",
@@ -183,14 +185,15 @@
                 "value": 100
               }
             ]
-          }
+          },
+          "unit": "ms"
         },
         "overrides": []
       },
       "gridPos": {
         "h": 6,
-        "w": 6,
-        "x": 12,
+        "w": 8,
+        "x": 16,
         "y": 0
       },
       "id": 5,
@@ -219,86 +222,13 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "avg by (instance) (last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "avg by (location) (last_over_time(internet_speed_latency{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
       ],
       "title": "Ping",
-      "type": "gauge"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "displayName": "%",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "#EAB839",
-                "value": 10
-              },
-              {
-                "color": "red",
-                "value": 50
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 6,
-        "w": 6,
-        "x": 18,
-        "y": 0
-      },
-      "id": 6,
-      "interval": "30m",
-      "options": {
-        "minVizHeight": 75,
-        "minVizWidth": 75,
-        "orientation": "horizontal",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showThresholdLabels": false,
-        "showThresholdMarkers": false,
-        "sizing": "auto",
-        "text": {}
-      },
-      "pluginVersion": "12.3.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "avg by (instance) (last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Packet Loss",
       "type": "gauge"
     },
     {
@@ -353,7 +283,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -377,11 +307,11 @@
           "calcs": [],
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": true
         },
         "tooltip": {
           "hideZeros": false,
-          "mode": "single",
+          "mode": "multi",
           "sort": "none"
         }
       },
@@ -393,8 +323,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (last_over_time(internet_speed_download{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "max by (location) (last_over_time(internet_speed_download{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
@@ -454,7 +384,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "red",
@@ -478,11 +408,11 @@
           "calcs": [],
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": true
         },
         "tooltip": {
           "hideZeros": false,
-          "mode": "single",
+          "mode": "multi",
           "sort": "none"
         }
       },
@@ -494,8 +424,8 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "max by (instance) (last_over_time(internet_speed_upload{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "max by (location) (last_over_time(internet_speed_upload{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
@@ -553,7 +483,7 @@
             "steps": [
               {
                 "color": "green",
-                "value": 0
+                "value": null
               },
               {
                 "color": "#EAB839",
@@ -570,7 +500,7 @@
       },
       "gridPos": {
         "h": 8,
-        "w": 12,
+        "w": 24,
         "x": 0,
         "y": 14
       },
@@ -581,11 +511,11 @@
           "calcs": [],
           "displayMode": "list",
           "placement": "bottom",
-          "showLegend": false
+          "showLegend": true
         },
         "tooltip": {
           "hideZeros": false,
-          "mode": "single",
+          "mode": "multi",
           "sort": "none"
         }
       },
@@ -597,116 +527,13 @@
             "uid": "${DS_PROMETHEUS}"
           },
           "editorMode": "code",
-          "expr": "avg by (instance) (last_over_time(internet_speed_latency{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
+          "expr": "avg by (location) (last_over_time(internet_speed_latency{job=\"telegraf\",location=~\"$location\"}[1h]))",
+          "legendFormat": "{{location}}",
           "range": true,
           "refId": "A"
         }
       ],
       "title": "Ping",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "prometheus",
-        "uid": "${DS_PROMETHEUS}"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "%",
-            "axisPlacement": "left",
-            "barAlignment": 0,
-            "barWidthFactor": 0.6,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "auto",
-            "showValues": false,
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": 0
-              },
-              {
-                "color": "#EAB839",
-                "value": 10
-              },
-              {
-                "color": "red",
-                "value": 50
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 14
-      },
-      "id": 10,
-      "interval": "30m",
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
-        "tooltip": {
-          "hideZeros": false,
-          "mode": "single",
-          "sort": "none"
-        }
-      },
-      "pluginVersion": "12.3.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "${DS_PROMETHEUS}"
-          },
-          "editorMode": "code",
-          "expr": "avg by (instance) (last_over_time(internet_speed_packet_loss{job=\"telegraf\",instance=\"$Speedtest_devices\"}[1h]))",
-          "legendFormat": "{{instance}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Packet Loss",
       "type": "timeseries"
     }
   ],
@@ -719,7 +546,7 @@
   "templating": {
     "list": [
       {
-        "hide": 0,
+        "hide": 2,
         "includeAll": false,
         "label": "Prometheus datasource",
         "multi": false,
@@ -733,22 +560,29 @@
       {
         "allowCustomValue": false,
         "current": {
-          "text": "dockworld.ryburn.org:9004",
-          "value": "dockworld.ryburn.org:9004"
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
         },
         "datasource": {
           "type": "prometheus",
           "uid": "${DS_PROMETHEUS}"
         },
-        "definition": "label_values(internet_speed_download{job=\"telegraf\"}, instance)",
-        "description": "Prometheus scrape instance running Telegraf speed tests",
-        "includeAll": false,
-        "label": "Speedtest instance",
-        "name": "Speedtest_devices",
+        "definition": "label_values(internet_speed_download{job=\"telegraf\"}, location)",
+        "description": "Where the Telegraf instance running the speed test is located (set by the location tag in telegraf.conf.toml)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Location",
+        "multi": true,
+        "name": "location",
         "options": [],
-        "query": "label_values(internet_speed_download{job=\"telegraf\"}, instance)",
-        "refresh": 1,
+        "query": "label_values(internet_speed_download{job=\"telegraf\"}, location)",
+        "refresh": 2,
         "regex": "",
+        "sort": 1,
         "type": "query"
       }
     ]
@@ -761,5 +595,5 @@
   "timezone": "browser",
   "title": "Speed Test",
   "uid": "ad5k6gd",
-  "version": 2
+  "version": 3
 }
