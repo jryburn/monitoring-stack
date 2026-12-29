@@ -7,6 +7,10 @@ skip_processors_after_aggregators = false
 ###############################################################################
 #                            DATA COLLECTION                                  #
 ###############################################################################
+# Accept Otel from Netbox Orb agent (and other places if needed)
+[[inputs.opentelemetry]]
+  service_address = "0.0.0.0:4317"
+
 # Monitors internet speed using speedtest.net service
 [[inputs.internet_speed]]
   ## This plugin downloads many MB of data each time it is run. As such
