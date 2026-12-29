@@ -22,3 +22,8 @@ scrape_configs:
       - source_labels: [__name__]
         regex: "(promhttp_.*|scrape_.*|up)"
         action: drop
+  
+  - job_name: orb-pktvisor
+    metrics_path: /api/v1/policies/flow_policy/metrics/prometheus
+    static_configs:
+      - targets: ["docklands.ryburn.org:10853"]

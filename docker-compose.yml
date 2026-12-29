@@ -15,6 +15,7 @@ services:
     restart: unless-stopped
     ports:
       - 9004:9004
+      - 4317:4317
 
   prometheus:
     container_name: prometheus 
