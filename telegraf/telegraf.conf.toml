@@ -278,6 +278,7 @@ skip_processors_after_aggregators = false
 [[outputs.prometheus_client]]
   # HTTP port to listen on
   listen = ":9004"
+  expiration_interval = "180s" 
   collectors_exclude = ["gocollector", "process"]
   # Drop the original fields that were used to calculate the new percentage fields, since they are no longer needed
-  fieldexclude = ["cpuUser", "cpuSystem", "cpuIdle", "memTotalReal", "memAvailReal"]
+  fieldexclude = ["cpuUser", "cpuSystem", "cpuIdle", "memTotalReal", "memAvailReal", "start_time_unix_nano"]
